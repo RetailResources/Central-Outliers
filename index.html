@@ -12,11 +12,14 @@
       <header class="topbar">
         <div>
           <p class="eyebrow">Central</p>
-          <h1>Outliers</h1>
-          <p class="subtle">Compare the bottom or top 20 stores, employees, districts, or regions across all metrics.</p>
+          <nav class="dashboard-nav" aria-label="Dashboards">
+            <h1><button type="button" class="dashboard-button" id="outliersButton" aria-pressed="true" aria-controls="outliersDashboard">Outliers</button></h1>
+            <button type="button" class="dashboard-button" id="cslbButton" aria-pressed="false" aria-controls="cslbDashboard">CSLB</button>
+          </nav>
+          <p class="subtle" id="outliersDescription">Compare the bottom or top 20 stores, employees, districts, or regions across all metrics.</p>
         </div>
 
-        <div class="controls">
+        <div class="controls" id="outliersControls">
           <div class="control">
             <label for="dashboardModeSelect">Mode</label>
             <select id="dashboardModeSelect">
@@ -45,11 +48,16 @@
       </header>
 
       <main>
-        <section id="statusBar" class="status-bar">
-          Loading workbook data from <code>cslb-stores.xlsx</code>...
-        </section>
+        <div id="outliersDashboard">
+          <section id="statusBar" class="status-bar">
+            Loading workbook data from <code>cslb-stores.xlsx</code>...
+          </section>
 
-        <section id="metricsHost" class="metrics-host"></section>
+          <section id="metricsHost" class="metrics-host"></section>
+        </div>
+        <section id="cslbDashboard" class="status-bar" hidden>
+          CSLB dashboard coming soon.
+        </section>
       </main>
     </div>
 

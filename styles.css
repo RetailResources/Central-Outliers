@@ -68,6 +68,38 @@ h1 {
   line-height: 1.1;
 }
 
+.dashboard-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.dashboard-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.dashboard-button[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.dashboard-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.controls[hidden] {
+  display: none;
+}
+
 .subtle {
   margin: 8px 0 0;
   color: var(--muted);
@@ -241,7 +273,8 @@ select {
     width: 100%;
   }
 
-  h1 {
+  h1,
+  .dashboard-button {
     font-size: 28px;
   }
 

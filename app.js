@@ -213,6 +213,12 @@ const state = {
 };
 
 const el = {
+  outliersButton: document.getElementById("outliersButton"),
+  cslbButton: document.getElementById("cslbButton"),
+  outliersDescription: document.getElementById("outliersDescription"),
+  outliersControls: document.getElementById("outliersControls"),
+  outliersDashboard: document.getElementById("outliersDashboard"),
+  cslbDashboard: document.getElementById("cslbDashboard"),
   statusBar: document.getElementById("statusBar"),
   metricsHost: document.getElementById("metricsHost"),
   dashboardModeSelect: document.getElementById("dashboardModeSelect"),
@@ -220,6 +226,19 @@ const el = {
   districtControl: document.getElementById("districtControl"),
   districtSelect: document.getElementById("districtSelect"),
 };
+
+function showDashboard(dashboard) {
+  const isOutliers = dashboard === "outliers";
+  el.outliersButton.setAttribute("aria-pressed", String(isOutliers));
+  el.cslbButton.setAttribute("aria-pressed", String(!isOutliers));
+  el.outliersDescription.hidden = !isOutliers;
+  el.outliersControls.hidden = !isOutliers;
+  el.outliersDashboard.hidden = !isOutliers;
+  el.cslbDashboard.hidden = isOutliers;
+}
+
+el.outliersButton.addEventListener("click", () => showDashboard("outliers"));
+el.cslbButton.addEventListener("click", () => showDashboard("cslb"));
 
 function escapeHtml(value) {
   return String(value ?? "")
